@@ -3,14 +3,14 @@ const OPINIE = [
   ["Thequba", "YouTuber • 30,6 tys. subów", "YouTuber • 30.6K subs", "avatars/thequba.png", "Bardzo ładna miniaturka od xPAROO, polecam.", "Very nice thumbnail from xPAROO recommend them."],
   ["Toon3k", "YouTuber • 1,06 tys. subów", "YouTuber • 1.06K subs", "avatars/toon3k.png", "Uwielbiam prace PAROO, jego miniaturki są bardzo szczegółowe.", "i love paroo's art, his thumbnales are very detailed."],
   ["Edzzi", "YouTuber • 126 tys. subów", "YouTuber • 126K subs", "avatars/edzzi.png", "Jak zawsze świetna miniaturka od xPAROO.", "As always, a amazing thumbnail by xPAROO."],
-  ["Lusik", "Klient", "Client", "avatars/lusik.png", "Najlepszy twórca miniaturek, z jakim pracowałem.", "Best thumbnail maker I've ever worked with."],
+  ["Lusik", "Klient", "Client", "avatars/lusik.png", "Najlepszy grafik od miniaturek, z jakim pracowałem.", "Best thumbnail maker I've ever worked with."],
   ["Vexxy_", "YouTuber • 126 tys. subów", "YouTuber • 126K subs", "avatars/vexxy.png", "xPAROO to GOAT.", "Goat xPAROO."]
 ];
 // ===== PRACE: ścieżki do miniaturek =====
 const PRACE = [1, 2, 3, 4, 5, 6].map(n => `prace/${n}.jpg`);
 
 let lang = "pl";
-try { lang = localStorage.getItem("lang") || "pl"; } catch (e) {}
+try { lang = localStorage.getItem("lang") === "en" ? "en" : "pl"; } catch (e) {}
 
 function opinie() {
   document.querySelectorAll(".track").forEach((track, row) => {
@@ -144,7 +144,7 @@ document.querySelectorAll("details").forEach(d => {
 ["contextmenu", "copy", "cut", "dragstart", "selectstart"].forEach(type =>
   document.addEventListener(type, e => e.preventDefault()));
 document.addEventListener("keydown", e => {
-  const key = e.key.toLowerCase();
+  const key = (e.key || "").toLowerCase();
   const ctrl = e.ctrlKey || e.metaKey;
   const devtools = ctrl && (e.shiftKey || e.altKey) && ["KeyI", "KeyJ", "KeyC"].includes(e.code);
   if (key === "f12" || devtools || (ctrl && ["u", "s", "c", "a", "p"].includes(key))) e.preventDefault();
@@ -154,3 +154,9 @@ document.addEventListener("keydown", e => {
 const widok = new IntersectionObserver(entries => entries.forEach(
   e => e.target.classList.toggle("off", !e.isIntersecting)));
 document.querySelectorAll(".marquee").forEach(el => widok.observe(el));
+
+// Zapasowe logo, gdy brakuje avatar.png (zamiast kodu w HTML, którego zabrania CSP)
+const avatar = document.querySelector(".brand img");
+const zapasowe = () => { avatar.onerror = null; avatar.src = "logobrandwhite.png"; };
+avatar.onerror = zapasowe;
+if (avatar.complete && !avatar.naturalWidth) zapasowe();
