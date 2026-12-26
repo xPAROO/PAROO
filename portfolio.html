@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PAROO — Portfolio</title>
+<link rel="icon" href="logobrandwhite.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<nav class="glass">
+  <a href="index.html" aria-label="PAROO"><img src="logobrandwhite.png" alt="PAROO"></a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="index.html#faq">FAQ</a>
+  <a href="index.html#kontakt" data-en="Contact">Kontakt</a>
+  <button id="lang" aria-label="Język / Language"></button>
+</nav>
+<main class="works">
+  <h1 class="title">Thumbnails.</h1>
+  <p class="sub">2026</p>
+  <div class="grid" id="grid"></div>
+</main>
+<dialog id="box" class="glass">
+  <img alt="">
+  <button class="btn glass" id="close" data-en="Close">Zamknij</button>
+</dialog>
+<footer>
+  <div class="foot">
+    <!-- avatar.png = Twój avatar; bez niego pokaże się logo -->
+    <a class="brand" href="index.html"><img src="avatar.png" alt="" onerror="this.onerror=null;this.src='logobrandwhite.png'">PAROO</a>
+    <div class="links">
+      <a href="portfolio.html">Portfolio</a>
+      <a href="index.html#kontakt" data-en="Contact">Kontakt</a>
+      <a href="index.html#opinie" data-en="Reviews">Opinie</a>
+    </div>
+  </div>
+  <p>© 2026 PAROO's Portfolio. All rights reserved.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

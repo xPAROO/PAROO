@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PAROO</title>
+<link rel="icon" href="logobrandwhite.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<nav class="glass">
+  <a href="index.html" aria-label="PAROO"><img src="logobrandwhite.png" alt="PAROO"></a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="index.html#faq">FAQ</a>
+  <a href="index.html#kontakt" data-en="Contact">Kontakt</a>
+  <button id="lang" aria-label="Język / Language"></button>
+</nav>
+<main>
+  <header class="hero">
+    <h1 class="title"><span>I</span> <span>AM</span><br><span>PAROO</span></h1>
+    <div class="actions">
+      <a class="btn glass" href="portfolio.html" data-en="See my work">Zobacz portfolio</a>
+      <a class="btn glass" href="#kontakt" data-en="Contact">Kontakt</a>
+    </div>
+  </header>
+  <section id="o-mnie">
+    <h2 data-en="About me">O mnie</h2>
+    <p class="about" data-en="I'm PAROO, a dedicated graphic designer specializing in high-performance YouTube thumbnails and Minecraft graphics. With two years of experience, I help creators stand out in a crowded space by crafting visuals that drive clicks and grow your channel.">Jestem PAROO, grafikiem specjalizującym się w skutecznych miniaturkach na YouTube i grafikach Minecraft. Dzięki dwóm latom doświadczenia pomagam twórcom wyróżnić się na tle konkurencji, projektując grafiki, które przyciągają kliknięcia i wspierają rozwój kanału.</p>
+  </section>
+  <section id="faq">
+    <h2 data-en="Frequently asked questions.">Najczęściej zadawane pytania.</h2>
+    <p class="lead" data-en="Things you might want to ask.">O to możesz chcieć zapytać.</p>
+    <details class="glass"><summary><span data-en="What do I do?">Czym się zajmuję?</span></summary><p data-en="I design YouTube thumbnails and Minecraft artwork. I make every project clear, easy to notice and matched to your channel.">Projektuję miniaturki na YouTube oraz grafiki w stylistyce Minecraft. Każdy projekt tworzę tak, aby był czytelny, przyciągał uwagę i pasował do charakteru kanału.</p></details>
+    <details class="glass"><summary><span data-en="What is the order process?">Jak wygląda proces realizacji zamówienia?</span></summary><p data-en="First, we talk about your idea, your video and what you want. Then we agree on the price and date, and I make the design. You check the finished work and I make changes if needed.">Najpierw omawiamy pomysł, temat filmu i Twoje oczekiwania. Następnie ustalamy cenę i termin, po czym przygotowuję projekt. Gotową pracę otrzymujesz do akceptacji, a w razie potrzeby wprowadzam poprawki.</p></details>
+    <details class="glass"><summary><span data-en="How much does it cost?">Jakie są ceny?</span></summary><p data-en="The price depends on how hard the project is. It usually starts at about $7.">Każde zlecenie wyceniam indywidualnie, zależnie od jego złożoności. Ceny zaczynają się zazwyczaj od 30 zł.</p></details>
+    <details class="glass"><summary><span data-en="How long does it take to finish a project?">Jak długo trwa realizacja?</span></summary><p data-en="Usually 1 to 3 work days. It depends on the size of the project.">Standardowo od 1 do 3 dni roboczych, w zależności od zakresu zlecenia.</p></details>
+    <details class="glass"><summary><span data-en="Do I pay extra for changes?">Czy poprawki są dodatkowo płatne?</span></summary><p data-en="Usually not. You pay extra only for big changes that take a lot of time.">Zazwyczaj nie. Dopłata dotyczy tylko rozbudowanych lub czasochłonnych zmian.</p></details>
+  </section>
+  <section id="opinie">
+    <h2 data-en="Client Reviews.">Opinie klientów.</h2>
+    <p class="lead" data-en="What creators who trusted my work have to say.">Co mówią twórcy, którzy mi zaufali.</p>
+    <div class="marquee right"><div class="track"></div></div>
+    <div class="marquee"><div class="track"></div></div>
+  </section>
+  <section id="kontakt">
+    <div class="box glass">
+      <h2 data-en="Let’s work together.">Rozpocznijmy współpracę.</h2>
+      <p data-en="Message me on Discord and tell me about your project.">Napisz do mnie na Discordzie i opowiedz o swoim projekcie.</p>
+      <p><b>Discord: _xparoo</b></p>
+      <button class="btn glass" id="copy" data-en="Copy username">Kopiuj nick</button>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="foot">
+    <!-- avatar.png = Twój avatar; bez niego pokaże się logo -->
+    <a class="brand" href="index.html"><img src="avatar.png" alt="" onerror="this.onerror=null;this.src='logobrandwhite.png'">PAROO</a>
+    <div class="links">
+      <a href="portfolio.html">Portfolio</a>
+      <a href="index.html#kontakt" data-en="Contact">Kontakt</a>
+      <a href="index.html#opinie" data-en="Reviews">Opinie</a>
+    </div>
+  </div>
+  <p>© 2026 PAROO's Portfolio. All rights reserved.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
