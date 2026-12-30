@@ -4,10 +4,10 @@ const OPINIE = [
   ["Toon3k", "YouTuber • 1,06 tys. subów", "YouTuber • 1.06K subs", "avatars/toon3k.png", "Uwielbiam prace PAROO, jego miniaturki są bardzo szczegółowe.", "i love paroo's art, his thumbnales are very detailed."],
   ["Edzzi", "YouTuber • 126 tys. subów", "YouTuber • 126K subs", "avatars/edzzi.png", "Jak zawsze świetna miniaturka od xPAROO.", "As always, a amazing thumbnail by xPAROO."],
   ["Lusik", "Klient", "Client", "avatars/lusik.png", "Najlepszy grafik od miniaturek, z jakim pracowałem.", "Best thumbnail maker I've ever worked with."],
-  ["Vexxy_", "YouTuber • 126 tys. subów", "YouTuber • 126K subs", "avatars/vexxy.png", "xPAROO to GOAT.", "Goat xPAROO."]
+  ["Vexxy_", "YouTuber • 24 tys. subów", "YouTuber • 24K subs", "avatars/vexxy.png", "xPAROO to GOAT.", "Goat xPAROO."]
 ];
 // ===== PRACE: ścieżki do miniaturek =====
-const PRACE = [1, 2, 3, 4, 5, 6].map(n => `prace/${n}.jpg`);
+const PRACE = Array.from({ length: 12 }, (_, i) => `prace/${i + 1}.jpg`);
 
 let lang = "pl";
 try { lang = localStorage.getItem("lang") === "en" ? "en" : "pl"; } catch (e) {}
@@ -82,7 +82,7 @@ if (grid) {
     card.className = "card glass";
     const img = new Image();
     img.onerror = () => {
-      img.replaceWith(Object.assign(document.createElement("div"), { className: "empty", textContent: src }));
+      img.replaceWith(Object.assign(document.createElement("div"), { className: "empty", textContent: "Coming soon" }));
       card.onclick = null;
     };
     img.src = src;
@@ -113,7 +113,7 @@ if (copy) copy.onclick = async () => {
     await navigator.clipboard.writeText("_xparoo");
     copy.textContent = lang === "pl" ? "Skopiowano ✓" : "Copied ✓";
   } catch (e) {
-    copy.textContent = "_xparoo";
+    copy.textContent = lang === "pl" ? "Wpisz w Discordzie: _xparoo" : "Type in Discord: _xparoo";
   }
 };
 
@@ -160,3 +160,6 @@ const avatar = document.querySelector(".brand img");
 const zapasowe = () => { avatar.onerror = null; avatar.src = "logobrandwhite.png"; };
 avatar.onerror = zapasowe;
 if (avatar.complete && !avatar.naturalWidth) zapasowe();
+
+// Pamięć podręczna (działa tylko po opublikowaniu przez HTTPS)
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js");

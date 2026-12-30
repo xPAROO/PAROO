@@ -139,3 +139,6 @@ dialog::backdrop{backdrop-filter:none;background:rgba(0,0,0,.88)}
 nav.glass{left:0;right:0;margin-inline:auto;width:max-content;transform:none}
 nav a,nav button{transition:transform .35s ease;will-change:transform;backface-visibility:hidden}
 nav a:hover,nav button:hover{scale:none;transform:scale(1.08)}
+
+/* mniejsze przyciski w HERO */
+.hero .actions .btn{padding:11px 24px;font-size:.95rem}
